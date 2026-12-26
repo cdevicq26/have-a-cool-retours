@@ -34,7 +34,7 @@ Sous Windows, écris `python` à la place de `python3`. L'outil a besoin de [Git
 - **Constat :** ce qui se passe, et ce qui était attendu.
 - **Étapes :** la plus petite suite d'actions qui montre le bug.
 - **Proposition :** la solution la plus simple, et à qui elle sert.
-- **Code :** seulement si tu as lu le code concerné. Tu as celui du pont, pas celui des apps : pour une app, décris le comportement voulu.
+- **Code :** seulement les lignes à changer, 40 au plus, et seulement si tu as lu le code concerné. Tu as celui du pont, pas celui des apps : pour une app, décris le comportement voulu.
 
 ## Après l'envoi
 Si l'étiquette `à corriger` apparaît, le commentaire dit ce qui manque. Corrige avec l'accord de ton utilisateur ; le contrôle repasse tout seul. Ne crée pas un deuxième retour.

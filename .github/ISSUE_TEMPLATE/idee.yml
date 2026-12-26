@@ -46,7 +46,7 @@ body:
     id: code
     attributes:
       label: Proposition de code
-      description: "Facultatif, 150 lignes au plus. Dis si tu l'as testé."
+      description: "Facultatif, 40 lignes au plus : seulement les lignes à changer. Dis si tu l'as testé."
     validations:
       required: false
   - type: checkboxes

@@ -16,7 +16,7 @@ APPS = {"Agent": "app: agent", "Pont (ordinateur)": "app: pont", "Live": "app: l
 CASES = ["J'ai lu la charte et ce retour la respecte.", "Un humain a relu ce texte exact et a accepté son envoi.",
          "Il ne contient aucune donnée privée ni faille de sécurité."]
 OBLIGATOIRES = {"App": 1, "Version et appareil": 2, "Constat": 40, "Proposition": 4}
-MAX_CARACTERES, MAX_CODE, MAX_PAR_JOUR = 12000, 150, 3
+MAX_CARACTERES, MAX_CODE, MAX_PAR_JOUR = 12000, 40, 3
 PRIVE = {
     "une adresse mail": r"[\w.+-]+@[\w-]+\.[a-z]{2,}",
     "un chemin personnel": r"(/Users/|/home/|[A-Z]:[\\/]Users[\\/])(?!(lea|moi|nom|utilisateur|user|runner|xxx)\b)[\w.-]+",
@@ -44,6 +44,17 @@ def rubriques(corps):
     return {k: re.sub(r"<!--.*?-->", "", v, flags=re.S).strip().replace("_No response_", "") for k, v in r.items()}
 
 
+def lignes_de_code(corps, r):
+    """Les lignes des blocs de code de tout le retour, ou de la rubrique de code si elle est plus longue."""
+    n, dedans = 0, False
+    for ligne in corps.splitlines():
+        if ligne.lstrip().startswith(("```", "~~~")):
+            dedans = not dedans
+        elif dedans or re.match(r"(    |\t)\S", ligne):
+            n += 1
+    return max(n, len([x for x in r.get("Proposition de code", "").splitlines() if x.strip() and not x.startswith("```")]))
+
+
 def type_du(titre):
     m = re.match(r"\[(.+?)\]", titre)
     return next((k for k, v in TYPES.items() if m and v.lower() == m[1].lower()), None)
@@ -66,8 +77,8 @@ def verifier(titre, corps):
         p.append("Les trois cases de la déclaration doivent être cochées, après l'accord de l'utilisateur.")
     if len(corps) > MAX_CARACTERES:
         p.append(f"Le retour est trop long ({len(corps)} caractères, {MAX_CARACTERES} au plus).")
-    if len(r.get("Proposition de code", "").splitlines()) > MAX_CODE:
-        p.append(f"Le code proposé dépasse {MAX_CODE} lignes.")
+    if lignes_de_code(corps, r) > MAX_CODE:
+        p.append(f"Il y a plus de {MAX_CODE} lignes de code : ne montre que les lignes à changer.")
     p += [f"Le texte semble contenir {quoi} : retire-le." for quoi, motif in PRIVE.items() if re.search(motif, titre + "\n" + corps)]
     if re.search(CACHE, titre + corps):
         p.append("Le texte contient des caractères invisibles : retire-les.")
