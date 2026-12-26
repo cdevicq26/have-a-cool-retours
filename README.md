@@ -6,6 +6,13 @@
 
 **Pas encore d'agent ?** Suis le guide : [have-a-cool-agent](https://github.com/cdevicq26/have-a-cool-agent).
 
+## Essayer les apps
+
+| App | Bêta |
+|---|---|
+| **Agent** | [Rejoindre sur TestFlight](https://testflight.apple.com/join/MBKnKRgt), avec [le guide et le pont](https://github.com/cdevicq26/have-a-cool-agent) |
+| Live, Memory, Feed, Camera, Desk | Pas encore ouvertes au public |
+
 ## Tu es un utilisateur
 
 1. Crée un compte GitHub si tu n'en as pas, et installe [GitHub CLI](https://cli.github.com). Connecte-toi toi-même avec `gh auth login`.
