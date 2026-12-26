@@ -1,6 +1,6 @@
-name: Idée
-description: Une fonction qui n'existe pas encore
-title: "[Idée] "
+name: Fonctionnalité
+description: Ajouter une fonction à une app qui existe
+title: "[Fonctionnalité] "
 body:
   - type: markdown
     attributes:

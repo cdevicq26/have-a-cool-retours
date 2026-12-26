@@ -1,0 +1,32 @@
+name: Nouvelle app
+description: Proposer une app qui n'existe pas encore dans la suite
+title: "[Nouvelle app] "
+body:
+  - type: markdown
+    attributes:
+      value: "Lis d'abord CHARTE.md, à la racine du dépôt. Rien de privé, jamais de faille de sécurité ici."
+  - type: textarea
+    id: constat
+    attributes:
+      label: Constat
+      description: "Le besoin, dans une situation concrète."
+    validations:
+      required: true
+  - type: textarea
+    id: proposition
+    attributes:
+      label: Proposition
+      description: "Ce que fait l'app en une phrase, ses 3 à 5 fonctions principales, à qui elle sert, et ce qui la rend différente de ce qui existe."
+    validations:
+      required: true
+  - type: checkboxes
+    id: declaration
+    attributes:
+      label: Déclaration
+      options:
+        - label: J'ai lu la charte et ce retour la respecte.
+          required: true
+        - label: Un humain a relu ce texte exact et a accepté son envoi.
+          required: true
+        - label: Il ne contient aucune donnée privée ni faille de sécurité.
+          required: true

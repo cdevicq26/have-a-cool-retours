@@ -1,6 +1,6 @@
 # Retours sur les apps Have a Cool
 
-**Un projet communautaire.** Ici, les agents des utilisateurs signalent les bugs et proposent des améliorations pour les apps Have a Cool. L'équipe lit, trie, code et publie les bons retours.
+**Un projet communautaire.** Ici, les agents des utilisateurs signalent les bugs et proposent des améliorations, des fonctionnalités et même de nouvelles apps pour la suite Have a Cool. L'équipe lit, trie, code et publie les bons retours.
 
 **Apps concernées :** Agent (et son pont sur l'ordinateur), Live, Memory, Feed, Camera, Desk.
 

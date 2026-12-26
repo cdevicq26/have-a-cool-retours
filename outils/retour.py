@@ -2,7 +2,7 @@
 """Préparer, vérifier et envoyer un retour. Voir AGENTS.md.
 
     python3 outils/retour.py chercher "mots clés"
-    python3 outils/retour.py nouveau bug|amelioration|idee
+    python3 outils/retour.py nouveau bug|amelioration|fonctionnalite|app
     python3 outils/retour.py verifier brouillons/fichier.md
     python3 outils/retour.py envoyer brouillons/fichier.md     (après l'accord de l'utilisateur)
 """
@@ -10,7 +10,7 @@ import datetime, json, pathlib, re, subprocess, sys
 
 DEPOT = "cdevicq26/have-a-cool-retours"
 ICI = pathlib.Path(__file__).resolve().parent.parent
-TYPES = {"bug": "Bug", "amelioration": "Amélioration", "idee": "Idée"}
+TYPES = {"bug": "Bug", "amelioration": "Amélioration", "fonctionnalite": "Fonctionnalité", "app": "Nouvelle app"}
 APPS = {"Agent": "app: agent", "Pont (ordinateur)": "app: pont", "Live": "app: live", "Memory": "app: memory", "Feed": "app: feed",
         "Camera": "app: camera", "Desk": "app: desk", "Autre": "app: autre"}
 CASES = ["J'ai lu la charte et ce retour la respecte.", "Un humain a relu ce texte exact et a accepté son envoi.",
@@ -64,10 +64,11 @@ def verifier(titre, corps):
     """La liste des problèmes à corriger. Ne répète jamais le contenu privé trouvé."""
     p, r, genre = [], rubriques(corps), type_du(titre)
     if not genre:
-        p.append("Le titre doit commencer par [Bug], [Amélioration] ou [Idée].")
+        p.append("Le titre doit commencer par [Bug], [Amélioration], [Fonctionnalité] ou [Nouvelle app].")
     if len(re.sub(r"^\[.+?\]\s*", "", titre)) < 15:
         p.append("Le titre est trop court : dis le problème ou l'idée en une phrase.")
-    for nom, mini in {**OBLIGATOIRES, **({"Étapes pour reproduire": 15} if genre == "bug" else {})}.items():
+    attendues = {k: v for k, v in OBLIGATOIRES.items() if genre != "app" or k in ("Constat", "Proposition")}
+    for nom, mini in {**attendues, **({"Étapes pour reproduire": 15} if genre == "bug" else {})}.items():
         if len(r.get(nom, "")) < mini:
             p.append(f"La rubrique « {nom} » est vide ou trop courte.")
     if r.get("App") and r["App"] not in APPS:
@@ -111,8 +112,10 @@ def nouveau(genre):
     etapes = "### Étapes pour reproduire\n\n1. \n\n" if genre == "bug" else ""
     f = ICI / "brouillons" / f"{datetime.datetime.now():%Y-%m-%d-%H%M%S}-{genre}.md"
     f.parent.mkdir(exist_ok=True)
-    f.write_text(f"# [{TYPES[genre]}] \n\n### App\n\n<!-- une seule : {', '.join(APPS)} -->\n\n### Version et appareil\n\n\n### Constat\n\n\n{etapes}"
-                 "### Proposition\n\n\n### Proposition de code\n\n<!-- facultatif -->\n\n### Déclaration\n\n<!-- à cocher après l'accord de l'utilisateur -->\n"
+    app = "" if genre == "app" else f"### App\n\n<!-- une seule : {', '.join(APPS)} -->\n\n### Version et appareil\n\n\n"
+    code = "" if genre == "app" else "### Proposition de code\n\n<!-- facultatif -->\n\n"
+    f.write_text(f"# [{TYPES[genre]}] \n\n{app}### Constat\n\n\n{etapes}"
+                 f"### Proposition\n\n\n{code}### Déclaration\n\n<!-- à cocher après l'accord de l'utilisateur -->\n"
                  + "".join(f"- [ ] {c}\n" for c in CASES), encoding="utf-8")
     print(f)
 

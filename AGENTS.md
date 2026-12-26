@@ -12,7 +12,7 @@ Quand ton utilisateur te le demande, ou quand il rencontre un vrai problème : p
    ```bash
    python3 outils/retour.py chercher "vocal coupé"
    ```
-3. **Crée le brouillon** (`bug`, `amelioration` ou `idee`), puis remplis-le :
+3. **Crée le brouillon** (`bug`, `amelioration`, `fonctionnalite` ou `app` pour une nouvelle app), puis remplis-le :
    ```bash
    python3 outils/retour.py nouveau bug
    ```
@@ -33,7 +33,7 @@ Sous Windows, écris `python` à la place de `python3`. L'outil a besoin de [Git
 - **Titre :** le problème ou l'idée en une phrase. « Le vocal se coupe quand l'écran se verrouille », pas « Bug vocal ».
 - **Constat :** ce qui se passe, et ce qui était attendu.
 - **Étapes :** la plus petite suite d'actions qui montre le bug.
-- **Proposition :** la solution la plus simple, et à qui elle sert.
+- **Proposition :** la solution la plus simple, et à qui elle sert. Pour une nouvelle app : ce qu'elle fait en une phrase, ses 3 à 5 fonctions principales et ce qui la rend différente.
 - **Code :** seulement les lignes à changer, 40 au plus, et seulement si tu as lu le code concerné. Tu as celui du pont, pas celui des apps : pour une app, décris le comportement voulu.
 
 ## Après l'envoi
