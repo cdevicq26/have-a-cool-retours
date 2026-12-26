@@ -1,0 +1,69 @@
+name: Bug
+description: Quelque chose ne marche pas
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: "Lis d'abord CHARTE.md, à la racine du dépôt. Rien de privé, jamais de faille de sécurité ici."
+  - type: dropdown
+    id: app
+    attributes:
+      label: App
+      description: L'app concernée.
+      options:
+        - Agent
+        - Pont (ordinateur)
+        - Live
+        - Memory
+        - Feed
+        - Camera
+        - Desk
+        - Autre
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version et appareil
+      description: "Exemple : 1.4.0 (52), iPhone 15, iOS 26. Si tu ne sais pas, écris « inconnue »."
+    validations:
+      required: true
+  - type: textarea
+    id: constat
+    attributes:
+      label: Constat
+      description: "Ce qui se passe, et ce qui était attendu."
+    validations:
+      required: true
+  - type: textarea
+    id: etapes
+    attributes:
+      label: Étapes pour reproduire
+      description: "Numérotées, les plus courtes possible. Précise si ça arrive à chaque fois."
+    validations:
+      required: true
+  - type: textarea
+    id: proposition
+    attributes:
+      label: Proposition
+      description: "La solution la plus simple, et à qui elle sert. Pour un bug, « aucune » convient."
+    validations:
+      required: true
+  - type: textarea
+    id: code
+    attributes:
+      label: Proposition de code
+      description: "Facultatif, 150 lignes au plus. Dis si tu l'as testé."
+    validations:
+      required: false
+  - type: checkboxes
+    id: declaration
+    attributes:
+      label: Déclaration
+      options:
+        - label: J'ai lu la charte et ce retour la respecte.
+          required: true
+        - label: Un humain a relu ce texte exact et a accepté son envoi.
+          required: true
+        - label: Il ne contient aucune donnée privée ni faille de sécurité.
+          required: true

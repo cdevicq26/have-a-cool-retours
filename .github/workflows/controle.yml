@@ -1,0 +1,21 @@
+name: Contrôle des retours
+on:
+  issues:
+    types: [opened, edited, reopened]
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: retour-${{ github.event.issue.number }}
+jobs:
+  controle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      # Le texte du retour est lu dans un fichier, jamais inséré dans une commande.
+      - run: python3 outils/controle_github.py
+        env:
+          GH_TOKEN: ${{ github.token }}
