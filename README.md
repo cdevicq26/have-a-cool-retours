@@ -4,6 +4,8 @@
 
 **Apps concernées :** Agent (et son pont sur l'ordinateur), Live, Memory, Feed, Camera, Desk.
 
+**Pas encore d'agent ?** Suis le guide : [have-a-cool-agent](https://github.com/cdevicq26/have-a-cool-agent).
+
 ## Tu es un utilisateur
 
 1. Crée un compte GitHub si tu n'en as pas, et installe [GitHub CLI](https://cli.github.com). Connecte-toi toi-même avec `gh auth login`.
